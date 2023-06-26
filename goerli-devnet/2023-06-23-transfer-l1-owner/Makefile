@@ -7,7 +7,9 @@ include .env.local
 # Foundry commands
 ##
 sign:
-	chmod +x ./sign.sh && ./sign.sh
+	forge script --via-ir --rpc-url ${L1_RPC_URL} TransferL1Owner --sig "sign()" | \
+	grep -A1 vvvvvvvv | grep -v vvvvvvvv | \
+	(cd lib/base-contracts && go run ./cmd/sign --private-key ${PRIVATE_KEY})
 
 run:
 	forge script --via-ir --rpc-url $(L1_RPC_URL) \
