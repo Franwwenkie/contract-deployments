@@ -13,7 +13,8 @@ contract TransferOwner is MultisigBuilder {
     // address constant internal NEW_OWNER = <TODO: fill in new owner address>;
 
     function _postCheck() internal override view {
-        // perform post execution checks
+        ProxyAdmin proxyAdmin = ProxyAdmin(PROXY_CONTRACT);
+        require(proxyAdmin.owner() == NEW_OWNER, "ProxyAdmin owner did not get updated");
     }
 
     function _buildCalls() internal override view returns (IMulticall3.Call3[] memory) {
