@@ -1,6 +1,6 @@
 # Transfer and Delegate OP Tokens
 
-Status: READY TO SIGN
+Status: WILL NOT EXECUTE - see updated task in 2024-07-30-transfer-op
 
 ## Objective
 
